@@ -11,7 +11,7 @@ const Success = () => {
 
   return (
     <Row className="vh-100 g-0">
-      <Col md={6} className="left-panel">QuizMaster</Col>
+      <Col md={6} className="left-panel">AssessX</Col>
       <Col md={6} className="right-panel">
         <div className="text-center">
           <h2>🎉 Congratulations!</h2>

@@ -13,7 +13,7 @@ export default function ResultView() {
   useEffect(()=>{
     async function load() {
       const token = localStorage.getItem('token');
-      const res = await axios.get(`http://localhost:3023/api/results/${resultId}`, { headers: { Authorization: `Bearer ${token}` }});
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/results/${resultId}`, { headers: { Authorization: `Bearer ${token}` }});
       setResult(res.data);
     }
     load();
@@ -124,7 +124,7 @@ export default function ResultView() {
     async function load() {
       const token = localStorage.getItem('token');
       const res = await axios.get(
-        `http://localhost:3023/api/results/${resultId}`,
+        `${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/results/${resultId}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setResult(res.data);

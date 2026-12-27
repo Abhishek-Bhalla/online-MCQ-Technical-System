@@ -4,7 +4,7 @@
 // const StudentLogin = () => {
 //   return (
 //     <Row className="vh-100 g-0">
-//       <Col md={6} className="left-panel">QuizMaster</Col>
+//       <Col md={6} className="left-panel">AssessX</Col>
 //       <Col md={6} className="right-panel">
 //         <div className="form-container">
 //           <h3 className="text-center mb-4">Student Login</h3>
@@ -47,7 +47,7 @@ const StudentLogin = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:3023/api/student/login', { userId, password });
+      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/student/login`, { userId, password });
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('student', JSON.stringify(res.data.student));
       navigate('/student');
@@ -58,7 +58,7 @@ const StudentLogin = () => {
 
   return (
     <Row className="vh-100 g-0">
-      <Col md={6} className="left-panel">QuizMaster</Col>
+      <Col md={6} className="left-panel">AssessX</Col>
       <Col md={6} className="right-panel">
         <div className="form-container">
           <h3 className="text-center mb-4">Student Login</h3>

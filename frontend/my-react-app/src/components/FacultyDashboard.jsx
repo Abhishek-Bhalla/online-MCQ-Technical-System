@@ -32,7 +32,7 @@ const FacultyDashboard = () => {
     }
 
     // Get faculty info
-    axios.get('http://localhost:3023/api/me', {
+    axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/me`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => {

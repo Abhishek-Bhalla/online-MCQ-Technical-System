@@ -15,7 +15,7 @@ const QuizActivity = () => {
   const fetchActivity = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:3023/api/faculty/quizzes/activity', {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/faculty/quizzes/activity`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setActivity(res.data);

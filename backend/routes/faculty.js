@@ -136,8 +136,8 @@ router.post('/students/upload', authMiddleware, async (req, res) => {
       return res.status(501).json({ message: 'File upload not configured. Please install multer and xlsx packages.' });
     }
 
-    // Handle file upload
-    const upload = multer({ dest: 'uploads/' });
+    // Handle file upload in memory (Vercel serverless compatible)
+    const upload = multer({ storage: multer.memoryStorage() });
     const uploadMiddleware = upload.single('file');
 
     uploadMiddleware(req, res, async (err) => {
@@ -150,7 +150,7 @@ router.post('/students/upload', authMiddleware, async (req, res) => {
       }
 
       try {
-        const workbook = xlsx.readFile(req.file.path);
+        const workbook = xlsx.read(req.file.buffer, { type: 'buffer' });
         const sheetName = workbook.SheetNames[0];
         const worksheet = workbook.Sheets[sheetName];
         const data = xlsx.utils.sheet_to_json(worksheet);
@@ -186,10 +186,6 @@ router.post('/students/upload', authMiddleware, async (req, res) => {
             errors.push(`Row ${i + 2}: ${err.message}`);
           }
         }
-
-        // Clean up uploaded file
-        const fs = await import('fs');
-        fs.unlinkSync(req.file.path);
 
         res.json({
           message: `Successfully added ${students.length} students`,
@@ -645,7 +641,7 @@ router.post('/quizzes/:id/questions/upload', authMiddleware, async (req, res) =>
       return res.status(501).json({ message: 'File upload not configured. Please install multer and xlsx packages.' });
     }
 
-    const upload = multer({ dest: 'uploads/' });
+    const upload = multer({ storage: multer.memoryStorage() });
     const uploadMiddleware = upload.single('file');
 
     uploadMiddleware(req, res, async (err) => {
@@ -661,7 +657,7 @@ router.post('/quizzes/:id/questions/upload', authMiddleware, async (req, res) =>
       if (!quiz) return res.status(404).json({ message: 'Quiz not found' });
 
       try {
-        const workbook = xlsx.readFile(req.file.path);
+        const workbook = xlsx.read(req.file.buffer, { type: 'buffer' });
         const sheetName = workbook.SheetNames[0];
         const worksheet = workbook.Sheets[sheetName];
         const data = xlsx.utils.sheet_to_json(worksheet);
@@ -679,9 +675,6 @@ router.post('/quizzes/:id/questions/upload', authMiddleware, async (req, res) =>
 
         quiz.questions = [...quiz.questions, ...questions];
         await quiz.save();
-
-        const fs = await import('fs');
-        fs.unlinkSync(req.file.path);
 
         res.json({
           message: `Successfully uploaded ${questions.length} questions`,

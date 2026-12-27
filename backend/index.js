@@ -1,66 +1,74 @@
-
-// import express from "express";
-// import mongoose from "mongoose";
-// import dotenv from "dotenv";
-// import cors from "cors";
-
-
-// dotenv.config();
-
-// const app = express();
-
-
-// app.use(cors()); 
-// app.use(express.json());
-
-
-// mongoose.connect(process.env.MONGO_URI)
-//   .then(() => console.log("✅ MongoDB Atlas connected successfully"))
-//   .catch((err) => console.error("❌ MongoDB connection error:", err));
-
-
-// app.get("/", (req, res) => {
-//   res.send("Backend server is running 🚀");
-// });
-
-
-// const PORT = process.env.PORT;
-// app.listen(PORT, () => {
-//   console.log(`🚀 Server running on port ${PORT}`);
-// });
-
-
 import express, { json } from 'express';
-import { connect } from 'mongoose';
+import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import quizRoutes from './routes/quizzes.js';
 import notifRoutes from './routes/notifications.js';
 import resultRoutes from './routes/results.js';
+import authRoutes from './routes/auth.js';
+import facultyRoutes from './routes/faculty.js';
 
 dotenv.config();
 
 const app = express();
 app.use(json());
-app.use(cors({ origin: process.env.FRONTEND_URL || '*' }));
 
-import authRoutes from "./routes/auth.js";
-import facultyRoutes from "./routes/faculty.js";
+const allowedOrigins = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.split(',').map((o) => o.trim())
+  : '*';
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  })
+);
+
+let cachedConn = null;
+async function connectDB() {
+  if (cachedConn && mongoose.connection.readyState === 1) {
+    return cachedConn;
+  }
+  cachedConn = await mongoose.connect(process.env.MONGO_URI);
+  return cachedConn;
+}
+
+// Ensure DB is connected for every serverless invocation
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error('MongoDB connection error:', err);
+    res.status(500).json({ message: 'Database connection failed' });
+  }
+});
+
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', service: 'AssessX API' });
+});
+
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', service: 'AssessX API' });
+});
 
 app.use('/api', authRoutes);
 app.use('/api/faculty', facultyRoutes);
-
 app.use('/api/quizzes', quizRoutes);
 app.use('/api/notifications', notifRoutes);
 app.use('/api/results', resultRoutes);
 
-const PORT = process.env.PORT;
+// Only start the HTTP server when running locally (not on Vercel serverless)
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 3023;
+  connectDB()
+    .then(() => {
+      console.log('MongoDB connected');
+      app.listen(PORT, () => console.log('Server running on port', PORT));
+    })
+    .catch((err) => {
+      console.error('MongoDB connection error', err);
+    });
+}
 
-connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
-  .then(() => {
-    console.log('MongoDB connected');
-    app.listen(PORT, () => console.log('Server running on port', PORT));
-  })
-  .catch(err => {
-    console.error('MongoDB connection error', err);
-  });
+export default app;

@@ -22,7 +22,7 @@ const FacultySignup = () => {
     setError('');
     setLoading(true);
     try {
-      const res = await axios.post('http://localhost:3023/api/faculty/signup', { name, email, password });
+      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/faculty/signup`, { name, email, password });
       localStorage.setItem('token', res.data.token);
       navigate('/success');
     } catch (err) {
@@ -36,7 +36,7 @@ const FacultySignup = () => {
     <Row className="auth-container g-0">
       <Col md={6} className="auth-left-panel d-none d-md-flex">
         <div className="auth-brand-content">
-          <h1 className="auth-brand-title">QuizMaster</h1>
+          <h1 className="auth-brand-title">AssessX</h1>
           <p className="auth-brand-subtitle">Create your faculty account and start managing quizzes</p>
         </div>
       </Col>

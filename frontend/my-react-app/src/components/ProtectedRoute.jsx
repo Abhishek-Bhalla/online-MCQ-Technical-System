@@ -11,7 +11,7 @@
 //       const token = localStorage.getItem('token');
 //       if (!token) { setOk(false); setLoading(false); return; }
 //       try {
-//         await axios.get('http://localhost:3023/api/me');
+//         await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/me`);
 //         setOk(true);
 //       } catch (err) {
 //         setOk(false);
@@ -44,7 +44,7 @@ export default function ProtectedRoute({ children }) {
         return; 
       }
       try {
-        const res = await axios.get('http://localhost:3023/api/me', {
+        const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/me`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

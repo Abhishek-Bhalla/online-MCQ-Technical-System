@@ -18,7 +18,7 @@ const RoleSelection = () => {
 
   return (
     <Row className="vh-100 g-0">
-      <Col md={6} className="left-panel">QuizMaster</Col>
+      <Col md={6} className="left-panel">AssessX</Col>
       <Col md={6} className="right-panel col-lg" >
         <div className="form-container">
           <h3 className="text-center mb-4">Login</h3>

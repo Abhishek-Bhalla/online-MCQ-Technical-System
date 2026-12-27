@@ -16,7 +16,7 @@ export default function QuizPlayer() {
 //   useEffect(() => {
 //     async function load() {
 //       const token = localStorage.getItem('token');
-//       const res = await axios.get(`http://localhost:3023/api/quizzes/subject/${subject}/start`, { headers: { Authorization: `Bearer ${token}` }});
+//       const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/quizzes/subject/${subject}/start`, { headers: { Authorization: `Bearer ${token}` }});
 //       setQuiz(res.data.quiz);
 //       // decide initial timeLeft: prefer total duration, else per-question
 //       const totalSeconds = res.data.quiz.durationMinutes ? res.data.quiz.durationMinutes * 60 : null;
@@ -35,7 +35,7 @@ export default function QuizPlayer() {
 useEffect(() => {
   async function load() {
     const token = localStorage.getItem('token');
-    const res = await axios.get(`http://localhost:3023/api/quizzes/subject/${subject}/start`, {
+    const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/quizzes/subject/${subject}/start`, {
       headers: { Authorization: `Bearer ${token}` }
     });
     setQuiz(res.data.quiz);
@@ -135,7 +135,7 @@ useEffect(() => {
       durationSeconds
     };
     const token = localStorage.getItem('token');
-    const res = await axios.post('http://localhost:3023/api/results', payload, { headers: { Authorization: `Bearer ${token}` }});
+    const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/results`, payload, { headers: { Authorization: `Bearer ${token}` }});
     console.log(token);
     exitFullscreen();
     navigate(`/quiz/${quiz.subject}/result/${res.data.result._id}`); // show result page
@@ -214,7 +214,7 @@ export default function QuizPlayer() {
   // useEffect(() => {
   //   async function load() {
   //     const token = localStorage.getItem('token');
-  //     const res = await axios.get(`http://localhost:3023/api/quizzes/subject/${encodeURIComponent(subject)}/start`, {
+  //     const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/quizzes/subject/${encodeURIComponent(subject)}/start`, {
   //       headers: { Authorization: `Bearer ${token}` }
   //     });
   //     setQuiz(res.data.quiz);
@@ -281,7 +281,7 @@ export default function QuizPlayer() {
   useEffect(() => {
     async function load() {
       const token = localStorage.getItem('token');
-      const res = await axios.get(`http://localhost:3023/api/quizzes/subject/${encodeURIComponent(subject)}/start`, {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/quizzes/subject/${encodeURIComponent(subject)}/start`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setQuiz(res.data.quiz);
@@ -368,7 +368,7 @@ export default function QuizPlayer() {
   //     }
 
   //     const token = localStorage.getItem('token');
-  //     await axios.post('http://localhost:3023/api/results/infraction', {
+  //     await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/results/infraction`, {
   //       quizIdOrSubject: quiz?.subject || subject,
   //       type,
   //       details
@@ -406,7 +406,7 @@ export default function QuizPlayer() {
       // Make async request (non-blocking)
       const token = localStorage.getItem('token');
       axios.post(
-        'http://localhost:3023/api/results/infraction',
+        `${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/results/infraction`,
         {
           quizIdOrSubject: quiz?.subject || subject,
           type,
@@ -459,7 +459,7 @@ export default function QuizPlayer() {
         infractions: infractionsRef.current || 0
       };
       const token = localStorage.getItem('token');
-      const res = await axios.post('http://localhost:3023/api/results', payload, { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/results`, payload, { headers: { Authorization: `Bearer ${token}` } });
       exitFullscreen();
       navigate(`/quiz/${quiz.subject}/result/${res.data.result._id}`);
     } catch (err) {

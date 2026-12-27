@@ -16,7 +16,7 @@ const StudentLogin = () => {
     setError('');
     setLoading(true);
     try {
-      const res = await axios.post('http://localhost:3023/api/student/login', { userId, password });
+      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/student/login`, { userId, password });
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('student', JSON.stringify(res.data.student));
       navigate('/student');
@@ -31,7 +31,7 @@ const StudentLogin = () => {
     <Row className="auth-container g-0">
       <Col md={6} className="auth-left-panel d-none d-md-flex">
         <div className="auth-brand-content">
-          <h1 className="auth-brand-title">QuizMaster</h1>
+          <h1 className="auth-brand-title">AssessX</h1>
           <p className="auth-brand-subtitle">Access your quizzes and track your progress</p>
         </div>
       </Col>

@@ -12,7 +12,7 @@
 
 //   return (
 //     <Row className="vh-100 g-0">
-//       <Col md={6} className="left-panel">QuizMaster</Col>
+//       <Col md={6} className="left-panel">AssessX</Col>
 //       <Col md={6} className="right-panel">
 //         <div className="form-container">
 //           <h3 className="text-center mb-4">Authenticate Email</h3>
@@ -60,7 +60,7 @@ const FacultySignup = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:3023/api/faculty/signup', { name, email, password });
+      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3023'}/api/faculty/signup`, { name, email, password });
       localStorage.setItem('token', res.data.token);
       navigate('/success');
     } catch (err) {
@@ -70,7 +70,7 @@ const FacultySignup = () => {
 
   return (
     <Row className="vh-100 g-0">
-      <Col md={6} className="left-panel">QuizMaster</Col>
+      <Col md={6} className="left-panel">AssessX</Col>
       <Col md={6} className="right-panel">
         <div className="form-container ms-5">
           <h3 className="text-center mb-4">Faculty Signup</h3>

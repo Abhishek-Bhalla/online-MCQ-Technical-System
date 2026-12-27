@@ -19,7 +19,7 @@ const RoleSelection = () => {
     <Row className="auth-container g-0">
       <Col md={6} className="auth-left-panel d-none d-md-flex">
         <div className="auth-brand-content">
-          <h1 className="auth-brand-title">QuizMaster</h1>
+          <h1 className="auth-brand-title">AssessX</h1>
           <p className="auth-brand-subtitle">Your comprehensive online MCQ technical system</p>
         </div>
       </Col>
