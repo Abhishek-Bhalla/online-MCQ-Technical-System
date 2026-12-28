@@ -294,3 +294,66 @@
 
 
 
+
+/* Unified Role Toggle (Student / Faculty) */
+.auth-mobile-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #005bff;
+  letter-spacing: -0.02em;
+}
+
+.auth-role-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #eef2f7;
+  border-radius: 12px;
+  padding: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.auth-role-slider {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background: linear-gradient(135deg, #005bff 0%, #0044cc 100%);
+  border-radius: 9px;
+  box-shadow: 0 3px 10px rgba(0, 91, 255, 0.28);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.auth-role-slider.is-student {
+  transform: translateX(0%);
+}
+
+.auth-role-slider.is-faculty {
+  transform: translateX(100%);
+}
+
+.auth-role-tab {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  padding: 0.62rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #475569;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: color 0.22s ease;
+}
+
+.auth-role-tab:hover {
+  background: transparent;
+  color: #0f172a;
+  transform: none;
+}
+
+.auth-role-tab.active {
+  color: #ffffff;
+}

@@ -38,9 +38,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 // Auth Components
-import RoleSelection from './components/auth/RoleSelection';
-import FacultyLogin from './components/auth/FacultyLogin';
-import StudentLogin from './components/auth/StudentLogin';
+import UnifiedLogin from './components/auth/UnifiedLogin';
 import FacultySignup from './components/auth/FacultySignup';
 import EmailAuth from './components/auth/EmailAuth';
 import Success from './components/auth/Success';
@@ -64,9 +62,9 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<RoleSelection />} />
-        <Route path="/faculty/login" element={<FacultyLogin />} />
-        <Route path="/student/login" element={<StudentLogin />} />
+        <Route path="/" element={<UnifiedLogin initialRole="student" />} />
+        <Route path="/faculty/login" element={<UnifiedLogin initialRole="faculty" />} />
+        <Route path="/student/login" element={<UnifiedLogin initialRole="student" />} />
         <Route path="/faculty/signup" element={<FacultySignup />} />
         <Route path="/authenticate" element={<EmailAuth />} />
         <Route path="/success" element={<Success />} />
